@@ -27,6 +27,7 @@ final class CliModules
             'check' => $this->verifier(),
             'install', 'update' => $this->installer($arguments[0] ?? ''),
             'remove' => $this->retirer($arguments[0] ?? ''),
+            'search' => $this->rechercher($arguments[0] ?? ''),
             default => $this->inconnue($sousCommande),
         };
     }
@@ -40,6 +41,8 @@ final class CliModules
         echo "  php mabika module:update {nom}      Republier les assets\n";
         echo "  php mabika module:migrate [nom]     Appliquer les migrations des modules\n";
         echo "  php mabika module:remove {nom}      Retirer les assets publiés\n";
+        echo "  php mabika module:search [terme]  Chercher des modules sur Packagist
+";
 
         return 0;
     }
@@ -96,6 +99,27 @@ final class CliModules
         return 0;
     }
 
+    private function rechercher(string $terme): int
+    {
+        $terme = trim($terme);
+        $url = 'https://packagist.org/search.json?type=mabdjulu-module' . ($terme !== '' ? '&q=' . urlencode($terme) : '');
+        $contenu = @file_get_contents($url);
+        if ($contenu === false) {
+            echo "Impossible de contacter Packagist.\n";
+            return 1;
+        }
+        $data = json_decode($contenu, true);
+        $paquets = is_array($data['results'] ?? null) ? $data['results'] : [];
+        if ($paquets === []) {
+            echo "Aucun module trouve.\n";
+            return 0;
+        }
+        foreach ($paquets as $p) {
+            echo sprintf("- %s - %s\n", $p['name'] ?? '?', $p['description'] ?? '');
+        }
+        echo count($paquets) . " module(s).\n";
+        return 0;
+    }
     private function retirer(string $nom): int
     {
         $nom = strtolower(trim($nom));
