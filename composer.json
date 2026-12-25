@@ -1,0 +1,15 @@
+{
+    "name": "mabdjulu/module-kit",
+    "description": "Kit de modules MabDJULU : manifeste, registre, chargement des dictionnaires, vues, contrôleurs, migrations et publication des assets.",
+    "type": "library",
+    "license": "MIT",
+    "version": "2.0.0",
+    "require": {
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "MabDJULU\\ModuleKit\\": "src/"
+        }
+    }
+}
