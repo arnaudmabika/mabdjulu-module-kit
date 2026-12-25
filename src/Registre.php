@@ -12,7 +12,7 @@ namespace MabDJULU\ModuleKit;
  * développement :
  *
  *   return [
- *       'chemins' => ['modules/messagerie'],
+ *       'chemins' => [],
  *       'desactiver' => [],
  *   ];
  */
